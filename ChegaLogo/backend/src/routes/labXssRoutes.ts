@@ -35,12 +35,17 @@ function escapeHtml(value: string): string {
 }
 
 function htmlPage(content: string): string {
-  const protectedMode =
-    process.env.WD_LAB_PROTECTED !== "0";
+  // ==========================================
+  // MODO VULNERÁVEL - XSS
+  // ==========================================
 
-  const displayedContent = protectedMode
-    ? escapeHtml(content)
-    : content;
+  // const displayedContent = content;
+
+  // ==========================================
+  // MODO PROTEGIDO - XSS
+  // ==========================================
+
+  const displayedContent = escapeHtml(content);
 
   return `<!doctype html>
 <html lang="pt-BR">
@@ -130,12 +135,6 @@ router.get("/xss/stored", (_req, res) => {
 
 // 5. BASEADO EM DOM - GET
 router.get("/xss/dom", (_req, res) => {
-  const protectedMode =
-    process.env.WD_LAB_PROTECTED !== "0";
-
-  const property = protectedMode
-    ? "textContent"
-    : "innerHTML";
 
   sendHtml(
     res,
@@ -154,7 +153,11 @@ router.get("/xss/dom", (_req, res) => {
     const params = new URLSearchParams(location.search);
     const message = params.get("message") || "";
 
-    document.getElementById("resultado").${property} = message;
+    // MODO VULNERÁVEL
+    // document.getElementById("resultado").innerHTML = message;
+
+    // MODO PROTEGIDO
+    document.getElementById("resultado").textContent = message;
   </script>
 </body>
 </html>`

@@ -135,38 +135,41 @@ router.post("/login", (req, res) => {
     });
   }
 
-  const vulnerableMode =
-    process.env.WD_LAB_PROTECTED === "0";
-
   try {
     let users: {
       id: number;
       username: string;
     }[];
 
-    if (vulnerableMode) {
-      // Apenas no laboratório intencionalmente vulnerável.
-      const query = `
-        SELECT id, username
-        FROM lab_users
-        WHERE username = '${username}'
-        AND password = '${password}'
-      `;
+    // ==========================================
+    // MODO VULNERÁVEL - SQL INJECTION
+    // ==========================================
 
-      users = labDb.prepare(query).all() as typeof users;
-    } else {
-      // Modo protegido: consulta parametrizada.
-      const query = `
-        SELECT id, username
-        FROM lab_users
-        WHERE username = ?
-        AND password = ?
-      `;
+    /*
+    const query = `
+      SELECT id, username
+      FROM lab_users
+      WHERE username = '${username}'
+      AND password = '${password}'
+    `;
+    
+    users = labDb.prepare(query).all() as typeof users;
+    */
 
-      users = labDb
-        .prepare(query)
-        .all(username, password) as typeof users;
-    }
+    // ==========================================
+    // MODO PROTEGIDO - SQL INJECTION
+    // ==========================================
+
+    const query = `
+      SELECT id, username
+      FROM lab_users
+      WHERE username = ?
+      AND password = ?
+    `;
+
+    users = labDb
+      .prepare(query)
+      .all(username, password) as typeof users;
 
     if (users.length === 0) {
       return res.status(401).json({

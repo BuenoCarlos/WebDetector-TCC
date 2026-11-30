@@ -1,0 +1,182 @@
+{
+  "79a35d97-1790-4158-aa1a-8b24b1f7fb49": {
+    "sourcePath": "C:\\Users\\cadue\\Documents\\GitHub\\WebDetector-TCC\\ChegaLogo",
+    "runs": [
+      {
+        "id": "7b0f3ed3-50b4-47c1-9c72-7e930eab79dc",
+        "scenarioId": "79a35d97-1790-4158-aa1a-8b24b1f7fb49",
+        "createdAt": "2026-11-30T10:43:56.159Z",
+        "sourcePath": "C:\\Users\\cadue\\Documents\\GitHub\\WebDetector-TCC\\ChegaLogo",
+        "engine": "Semgrep local",
+        "ruleset": "WebDetector + comunidade (154 arquivos de regras)",
+        "summary": {
+          "total": 2,
+          "high": 1,
+          "medium": 1,
+          "low": 0,
+          "fixedSincePrevious": 1,
+          "newSincePrevious": 0
+        },
+        "findings": [
+          {
+            "id": "a2443188a07a0790",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.community.typescript.react.security.react-insecure-request",
+            "severity": "Alta",
+            "file": "Frontend/app/services/detector.ts",
+            "line": 16,
+            "message": "Unencrypted request over HTTP detected.",
+            "solution": "Examine a entrada e o fluxo de dados apontados pela regra; confirme o impacto antes de corrigir."
+          },
+          {
+            "id": "2c576cfe9e8a8b02",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.community.javascript.lang.security.html-in-template-string",
+            "severity": "Média",
+            "file": "backend/src/routes/labXssRoutes.ts",
+            "line": 50,
+            "message": "This template literal looks like HTML and has interpolated variables. These variables are not HTML-encoded by default. If the variables contain HTML tags, these may be interpreted by the browser, resulting in cross-site scripting (XSS).",
+            "solution": "Codifique a saída conforme o contexto e evite interpretar HTML de origem não confiável."
+          }
+        ],
+        "warnings": []
+      },
+      {
+        "id": "1f352e08-a357-4946-864f-fab7575d41f1",
+        "scenarioId": "79a35d97-1790-4158-aa1a-8b24b1f7fb49",
+        "createdAt": "2026-11-30T10:41:53.642Z",
+        "sourcePath": "C:\\Users\\cadue\\Documents\\GitHub\\WebDetector-TCC\\ChegaLogo",
+        "engine": "Semgrep local",
+        "ruleset": "WebDetector + comunidade (154 arquivos de regras)",
+        "summary": {
+          "total": 3,
+          "high": 2,
+          "medium": 1,
+          "low": 0,
+          "fixedSincePrevious": 1,
+          "newSincePrevious": 1
+        },
+        "findings": [
+          {
+            "id": "a2443188a07a0790",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.community.typescript.react.security.react-insecure-request",
+            "severity": "Alta",
+            "file": "Frontend/app/services/detector.ts",
+            "line": 16,
+            "message": "Unencrypted request over HTTP detected.",
+            "solution": "Examine a entrada e o fluxo de dados apontados pela regra; confirme o impacto antes de corrigir."
+          },
+          {
+            "id": "b3e0958007a13168",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.wd-js-sql-interpolation",
+            "severity": "Alta",
+            "file": "backend/src/routes/labLoginRoutes.ts",
+            "line": 149,
+            "message": "Consulta SQL parece usar interpolacao de variavel. Verifique se entradas externas alteram o comando SQL.",
+            "solution": "Substitua a montagem da query por SQL parametrizado (placeholders ? / parâmetros vinculados). Valide novamente a rota afetada."
+          },
+          {
+            "id": "2c576cfe9e8a8b02",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.community.javascript.lang.security.html-in-template-string",
+            "severity": "Média",
+            "file": "backend/src/routes/labXssRoutes.ts",
+            "line": 50,
+            "message": "This template literal looks like HTML and has interpolated variables. These variables are not HTML-encoded by default. If the variables contain HTML tags, these may be interpreted by the browser, resulting in cross-site scripting (XSS).",
+            "solution": "Codifique a saída conforme o contexto e evite interpretar HTML de origem não confiável."
+          }
+        ],
+        "warnings": []
+      },
+      {
+        "id": "102d2faa-b8a0-446f-b93e-8c2372cf4ed6",
+        "scenarioId": "79a35d97-1790-4158-aa1a-8b24b1f7fb49",
+        "createdAt": "2026-11-30T10:33:01.581Z",
+        "sourcePath": "C:\\Users\\cadue\\Documents\\GitHub\\WebDetector-TCC\\ChegaLogo",
+        "engine": "Semgrep local",
+        "ruleset": "WebDetector + comunidade (154 arquivos de regras)",
+        "summary": {
+          "total": 3,
+          "high": 2,
+          "medium": 1,
+          "low": 0,
+          "fixedSincePrevious": 0,
+          "newSincePrevious": 0
+        },
+        "findings": [
+          {
+            "id": "a2443188a07a0790",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.community.typescript.react.security.react-insecure-request",
+            "severity": "Alta",
+            "file": "Frontend/app/services/detector.ts",
+            "line": 16,
+            "message": "Unencrypted request over HTTP detected.",
+            "solution": "Examine a entrada e o fluxo de dados apontados pela regra; confirme o impacto antes de corrigir."
+          },
+          {
+            "id": "b3e0958007a13168",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.wd-js-sql-interpolation",
+            "severity": "Alta",
+            "file": "backend/src/routes/labLoginRoutes.ts",
+            "line": 149,
+            "message": "Consulta SQL parece usar interpolacao de variavel. Verifique se entradas externas alteram o comando SQL.",
+            "solution": "Substitua a montagem da query por SQL parametrizado (placeholders ? / parâmetros vinculados). Valide novamente a rota afetada."
+          },
+          {
+            "id": "a3fc1fbbbf01b5af",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.community.javascript.lang.security.html-in-template-string",
+            "severity": "Média",
+            "file": "backend/src/routes/labXssRoutes.ts",
+            "line": 45,
+            "message": "This template literal looks like HTML and has interpolated variables. These variables are not HTML-encoded by default. If the variables contain HTML tags, these may be interpreted by the browser, resulting in cross-site scripting (XSS).",
+            "solution": "Codifique a saída conforme o contexto e evite interpretar HTML de origem não confiável."
+          }
+        ],
+        "warnings": []
+      },
+      {
+        "id": "6307013a-4734-45db-bb96-6943c023e547",
+        "scenarioId": "79a35d97-1790-4158-aa1a-8b24b1f7fb49",
+        "createdAt": "2026-11-30T10:31:29.440Z",
+        "sourcePath": "C:\\Users\\cadue\\Documents\\GitHub\\WebDetector-TCC\\ChegaLogo",
+        "engine": "Semgrep local",
+        "ruleset": "WebDetector + comunidade (154 arquivos de regras)",
+        "summary": {
+          "total": 3,
+          "high": 2,
+          "medium": 1,
+          "low": 0,
+          "fixedSincePrevious": 0,
+          "newSincePrevious": 0
+        },
+        "findings": [
+          {
+            "id": "a2443188a07a0790",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.community.typescript.react.security.react-insecure-request",
+            "severity": "Alta",
+            "file": "Frontend/app/services/detector.ts",
+            "line": 16,
+            "message": "Unencrypted request over HTTP detected.",
+            "solution": "Examine a entrada e o fluxo de dados apontados pela regra; confirme o impacto antes de corrigir."
+          },
+          {
+            "id": "b3e0958007a13168",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.wd-js-sql-interpolation",
+            "severity": "Alta",
+            "file": "backend/src/routes/labLoginRoutes.ts",
+            "line": 149,
+            "message": "Consulta SQL parece usar interpolacao de variavel. Verifique se entradas externas alteram o comando SQL.",
+            "solution": "Substitua a montagem da query por SQL parametrizado (placeholders ? / parâmetros vinculados). Valide novamente a rota afetada."
+          },
+          {
+            "id": "a3fc1fbbbf01b5af",
+            "ruleId": "C.Users.cadue.Documents.GitHub.WebDetector-TCC.backend.security-rules.community.javascript.lang.security.html-in-template-string",
+            "severity": "Média",
+            "file": "backend/src/routes/labXssRoutes.ts",
+            "line": 45,
+            "message": "This template literal looks like HTML and has interpolated variables. These variables are not HTML-encoded by default. If the variables contain HTML tags, these may be interpreted by the browser, resulting in cross-site scripting (XSS).",
+            "solution": "Codifique a saída conforme o contexto e evite interpretar HTML de origem não confiável."
+          }
+        ],
+        "warnings": []
+      }
+    ]
+  }
+}
