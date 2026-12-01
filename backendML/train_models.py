@@ -385,12 +385,5 @@ def main():
     print("\nTreinamento finalizado.")
     print(f"Resultados: {output_dir}")
 
-    if args.smoke:
-        print(
-            "ATENÇÃO: teste rápido. "
-            "Não utilizar essas métricas no TCC."
-        )
-
-
 if __name__ == "__main__":
     main()
